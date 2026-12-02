@@ -1,37 +1,37 @@
 {
- "generado": "2026-12-02T06:21-03:00",
+ "generado": "2026-12-02T18:08-03:00",
  "fecha": "2026-12-02",
  "lugar": "Bahía San Vicente, Talcahuano",
  "lat": -36.732,
  "lon": -73.128,
  "pronostico": [
   {
-   "fecha": "2026-12-01",
-   "iuv": 9.0
-  },
-  {
    "fecha": "2026-12-02",
-   "iuv": 9.0
+   "iuv": 9.1
   },
   {
    "fecha": "2026-12-03",
-   "iuv": 8.7
+   "iuv": 9.1
   },
   {
    "fecha": "2026-12-04",
-   "iuv": 9.0
+   "iuv": 8.9
   },
   {
    "fecha": "2026-12-05",
-   "iuv": 6.5
+   "iuv": 8.8
   },
   {
    "fecha": "2026-12-06",
-   "iuv": 7.9
+   "iuv": 7.8
   },
   {
    "fecha": "2026-12-07",
-   "iuv": 9.2
+   "iuv": 8.9
+  },
+  {
+   "fecha": "2026-12-08",
+   "iuv": 6.5
   }
  ],
  "horario": [
@@ -89,11 +89,11 @@
   },
   {
    "h": 13,
-   "iuv": 8.5
+   "iuv": 8.6
   },
   {
    "h": 14,
-   "iuv": 9.0
+   "iuv": 9.1
   },
   {
    "h": 15,
@@ -101,7 +101,7 @@
   },
   {
    "h": 16,
-   "iuv": 7.9
+   "iuv": 8.0
   },
   {
    "h": 17,
@@ -135,8 +135,5 @@
  "fuentePronostico": "Open-Meteo (modelo CAMS)",
  "iuvDia": 9,
  "origenIuv": "pronostico",
- "horaMayor": "12:00 – 18:00",
- "avisos": [
-  "pronóstico: <urlopen error _ssl.c:994: The handshake operation timed out>"
- ]
+ "horaMayor": "12:00 – 18:00"
 }
