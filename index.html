@@ -227,6 +227,8 @@ svg text{font-family:'Montserrat',sans-serif}
 /* Modo pantalla (TV / sala VIT) */
 body.pantalla .toolbar{display:none}
 body.pantalla .layout{max-width:2400px;grid-template-columns:330px minmax(0,1fr) 330px}
+body.pantalla .side,body.pantalla .side-der{top:16px}
+body.pantalla .ag-mas,body.pantalla #bBolNuevo,body.pantalla .side-search,body.pantalla .side-sub,body.pantalla .ag-btns{display:none!important}
 
 /* Modo PDF */
 body.pdf .toolbar,body.pdf .no-pdf{display:none!important}
@@ -246,8 +248,10 @@ body.pdf{background:#fff}
   .ag-card{max-height:none}
 }
 @media (max-width:1320px){
-  .layout{grid-template-rows:none}
+  .layout{grid-template-rows:none;grid-template-columns:minmax(0,1fr)}
+  .layout > *{min-width:0}
   .side-der{grid-column:auto;grid-row:auto}
+  .side{grid-row:auto}
   #reporte{grid-column:auto;grid-row:auto}
   .ag-card{max-height:none}
   .layout{grid-template-columns:1fr;max-width:1180px}
@@ -263,6 +267,56 @@ body.pdf{background:#fff}
   .hero .dato .num{font-size:110px}
   .medidas{grid-template-columns:1fr}
   .head{flex-direction:column;text-align:center}.head .ttl{text-align:center}
+}
+@media (max-width:900px){
+  #reporte{order:1}
+  .side-der{order:2}
+  .side{order:3}
+}
+@media (max-width:600px){
+  html,body{overflow-x:hidden}
+  .toolbar{padding:8px 10px;gap:6px}
+  .toolbar .tt{width:100%;font-size:13px;margin-right:0}
+  #estadoNube,#estadoAuto{display:none}
+  .toolbar .btn{padding:8px 10px;font-size:12px;flex:1 1 auto;justify-content:center}
+  .layout{margin:12px auto;padding:0 10px 30px;gap:14px}
+  .grid{gap:14px;margin-top:14px}
+  .card{padding:16px 14px;border-radius:14px}
+  .head{padding:14px;gap:8px}
+  .head img.logo{height:44px}
+  .head .ttl h1{font-size:19px}
+  .head .ttl .sub{font-size:11.5px}
+  .hero .foto{min-height:190px}
+  .hero .dato{padding:20px 16px}
+  .hero .dato .lbl{font-size:11px;letter-spacing:1px;padding-right:0;margin-top:22px}
+  .badge-ref{top:12px;right:12px;font-size:10px;padding:4px 8px}
+  .hero .dato .valor{gap:14px}
+  .hero .dato .num{font-size:96px;letter-spacing:-4px}
+  .hero .dato .cat{font-size:28px;padding-bottom:8px}
+  .hero .dato .cat small{font-size:12px}
+  .chip{font-size:11.5px;padding:6px 10px}
+  .escala div{padding:10px 2px;font-size:9.5px}
+  .escala div b{font-size:12.5px}
+  .medidas li{font-size:12.5px;padding:9px 10px}
+  .epp span{font-size:11px;padding:5px 9px}
+  .areas{grid-template-columns:1fr}
+  .area .img{height:180px}
+  .legal p{font-size:12.5px}
+  .pie{flex-direction:column;gap:6px;font-size:11.5px}
+  .bol-list{flex-direction:column;overflow:visible}
+  .bol{flex:none}
+  .side-card,.ag-card{max-height:none}
+  .visor{padding:0}
+  .visor-box{height:100%;border-radius:0}
+  .visor-box footer{padding:10px}
+  .visor-box footer .btn{flex:1 1 40%;justify-content:center;font-size:12px}
+  #vbEliminar{margin-right:0!important}
+  .visor-body{padding:8px}
+  .modal .box{padding:16px}
+  .ag-detalle dl{grid-template-columns:1fr;gap:2px}
+  .ag-detalle dd{margin-bottom:8px}
+  .mes-nav b{min-width:120px;font-size:14px}
+  .drawer{width:100%}
 }
 @media print{
   .toolbar,.no-pdf,.drawer,.backdrop,.visor{display:none!important}
@@ -1436,6 +1490,31 @@ if(params.has('pantalla')){
   document.body.classList.add('pantalla');
   setInterval(() => { if(nubeLista) traerDeNube(true); }, 10*60*1000);
   setInterval(() => location.reload(), 6*3600*1000);
+  // Escala para televisores 4K / pantallas muy grandes
+  const ajustarZoom = () => { const z = Math.max(1, Math.min(2, window.innerWidth / 1920)); document.documentElement.style.zoom = z > 1.15 ? z : ''; };
+  ajustarZoom(); window.addEventListener('resize', ajustarZoom);
+  // Desplazamiento automático: en un televisor nadie puede hacer scroll
+  (function autoScroll(){
+    let pausaHasta = Date.now() + 20000, dir = 1, ult = performance.now();
+    const VEL = 40; // píxeles por segundo
+    function paso(t){
+      const dt = Math.min(0.1, (t - ult) / 1000); ult = t;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const hayModal = document.querySelector('.visor.show, .modal.show, .drawer.open');
+      if(max > 20 && !hayModal && Date.now() > pausaHasta){
+        if(dir > 0){
+          window.scrollBy(0, VEL * dt);
+          if(window.scrollY >= max - 2){ pausaHasta = Date.now() + 12000; dir = -1; }
+        } else {
+          window.scrollTo({ top: 0, behavior: 'smooth' }); pausaHasta = Date.now() + 25000; dir = 1;
+        }
+      }
+      requestAnimationFrame(paso);
+    }
+    requestAnimationFrame(paso);
+    // Si alguien toca la pantalla, se detiene 60 s
+    ['wheel','touchstart','keydown','mousedown'].forEach(ev => window.addEventListener(ev, () => { pausaHasta = Date.now() + 60000; }, { passive: true }));
+  })();
 }
 // Si el estado guardado es de otro día, se reinicia el dato diario conservando áreas, fotos y medidas.
 if(S.fecha !== hoyISO()) nuevoDia();
