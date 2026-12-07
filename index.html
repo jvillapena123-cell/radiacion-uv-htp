@@ -657,6 +657,8 @@ if (configurado) {
     const app = initializeApp(cfg);
     const db = fs.getFirestore(app);
     const auth = au.getAuth(app);
+    // La clave no queda recordada: se pide de nuevo al cerrar el navegador
+    try { await au.setPersistence(auth, au.browserSessionPersistence); } catch (e) { console.warn(e); }
     let usuario = null;
     au.onAuthStateChanged(auth, u => { usuario = u; window.dispatchEvent(new CustomEvent('nube-auth', { detail: u ? u.email : null })); });
     window.Nube = {
@@ -1070,10 +1072,14 @@ $('clOk').onclick = validarClave;
 $('clInput').addEventListener('keydown', e => { if(e.key === 'Enter') validarClave(); });
 $('clCancel').onclick = () => { $('mClave').classList.remove('show'); accionPendiente = null; };
 function actualizarCandado(){ $('bBloquear').style.display = desbloqueado() ? '' : 'none'; }
+// Bloqueo automático tras 20 minutos sin uso
+let ultimoUso = Date.now();
+['click','keydown','touchstart','input'].forEach(ev => document.addEventListener(ev, () => { ultimoUso = Date.now(); }, { passive: true }));
+setInterval(() => { if(desbloqueado() && Date.now() - ultimoUso > 20*60*1000) $('bBloquear').click(); }, 60*1000);
 $('bBloquear').onclick = async () => {
   try { sessionStorage.removeItem('uvhtp_ok'); } catch(e){}
   if(nubeLista) try { await window.Nube.logout(); } catch(e){}
-  cerrarPanel(); $('mBoletin').classList.remove('show'); actualizarCandado(); toast('Edición bloqueada');
+  cerrarPanel(); ['mBoletin','mAgForm'].forEach(id => $(id).classList.remove('show')); actualizarCandado(); toast('Edición bloqueada');
 };
 $('bEditar').onclick = () => pedirClave(abrirPanel);
 $('bFotos').onclick = () => pedirClave(() => { abrirPanel(); setTimeout(() => { const f = $('fsAreas'); f.scrollIntoView({ behavior:'smooth', block:'start' }); f.style.boxShadow = '0 0 0 3px #E8804A'; setTimeout(() => f.style.boxShadow = '', 2200); }, 280); });
