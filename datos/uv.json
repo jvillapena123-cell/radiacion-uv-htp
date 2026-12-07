@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-06T14:47-03:00",
+ "generado": "2026-12-06T21:04-03:00",
  "fecha": "2026-12-06",
  "lugar": "Bahía San Vicente, Talcahuano",
  "lat": -36.732,
@@ -11,27 +11,27 @@
   },
   {
    "fecha": "2026-12-07",
-   "iuv": 8.2
+   "iuv": 8.8
   },
   {
    "fecha": "2026-12-08",
-   "iuv": 6.4
+   "iuv": 6.2
   },
   {
    "fecha": "2026-12-09",
-   "iuv": 9.1
+   "iuv": 8.7
   },
   {
    "fecha": "2026-12-10",
-   "iuv": 7.7
+   "iuv": 8.3
   },
   {
    "fecha": "2026-12-11",
-   "iuv": 4.0
+   "iuv": 2.4
   },
   {
    "fecha": "2026-12-12",
-   "iuv": 8.3
+   "iuv": 7.3
   }
  ],
  "horario": [
@@ -101,19 +101,19 @@
   },
   {
    "h": 16,
-   "iuv": 5.8
+   "iuv": 6.0
   },
   {
    "h": 17,
-   "iuv": 5.5
+   "iuv": 5.6
   },
   {
    "h": 18,
-   "iuv": 3.3
+   "iuv": 3.0
   },
   {
    "h": 19,
-   "iuv": 1.7
+   "iuv": 1.9
   },
   {
    "h": 20,
@@ -121,7 +121,7 @@
   },
   {
    "h": 21,
-   "iuv": 0.1
+   "iuv": 0.2
   },
   {
    "h": 22,
@@ -135,5 +135,5 @@
  "fuentePronostico": "Open-Meteo (modelo CAMS)",
  "iuvDia": 8,
  "origenIuv": "pronostico",
- "horaMayor": "14:00 – 16:00"
+ "horaMayor": "14:00 – 17:00"
 }
