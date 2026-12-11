@@ -1,6 +1,6 @@
 {
- "generado": "2026-12-10T23:31-03:00",
- "fecha": "2026-12-10",
+ "generado": "2026-12-11T11:39-03:00",
+ "fecha": "2026-12-11",
  "lugar": "Bahía San Vicente, Talcahuano",
  "lat": -36.732,
  "lon": -73.128,
@@ -133,7 +133,10 @@
   }
  ],
  "fuentePronostico": "Open-Meteo (modelo CAMS)",
- "iuvDia": 6,
+ "iuvDia": 5,
  "origenIuv": "pronostico",
- "horaMayor": "11:00 – 19:00"
+ "horaMayor": "11:00 – 19:00",
+ "avisos": [
+  "pronóstico: HTTP Error 429: Too Many Requests"
+ ]
 }
